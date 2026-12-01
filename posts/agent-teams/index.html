@@ -114,6 +114,26 @@ body {
 .post > section { scroll-margin-top: 24px; }
 .post [id] { scroll-margin-top: 24px; }
 
+/* ---------------------------------------------------------------- site menu */
+
+/* The personal site's menu (Home, Publications, Blog), top right as on isthatyou.github.io: the same font, size,
+   gap and underline for the current section, on that site's 1040px page width. It sits above the article, so the
+   article needs less air on top. Used by post 1 (2026-11-30). */
+.site-nav {
+  box-sizing: content-box;
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 30px 16px 0;
+  font: 400 19px/1.4 Georgia, "Times New Roman", Times, serif;
+}
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.site-nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.site-nav + .post { padding-top: 40px; }
+
 /* ---------------------------------------------------------------- header */
 
 .post > header { margin-bottom: 44px; }
@@ -1006,6 +1026,11 @@ body {
 </style>
 </head>
 <body>
+<nav class="site-nav" aria-label="Site">
+  <a href="https://isthatyou.github.io/">Home</a>
+  <a href="https://isthatyou.github.io/#pub">Publications</a>
+  <a href="https://isthatyou.github.io/blog.html" aria-current="true">Blog</a>
+</nav>
 <article class="post">
 
   <header class="mast">
